@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" width="840" height="250" role="img" aria-label="Robin Assam. Knowledge graphs for law and football. Football analytics on event and tracking data. Search systems measured against real test sets.">
+<style>
+text{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}
+.role{opacity:0}.role.r0{opacity:1}
+.edge{stroke:#5b9be6;stroke-opacity:.45;stroke-width:1.5}
+.ball{transform:translate(800px,88px)}
+@media (prefers-reduced-motion:no-preference){
+.role{animation:role 12s infinite both}
+.r0{animation-delay:0s}.r1{animation-delay:4s}.r2{animation-delay:8s}
+.role.r0{opacity:0}
+.edge{stroke-dasharray:1;animation:draw 1.2s ease-out both}
+.ball{animation:pass 9s ease-in-out infinite}
+}
+@keyframes role{0%{opacity:0}3%{opacity:1}30.3%{opacity:1}33.3%{opacity:0}100%{opacity:0}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pass{0.0%,5.0%{transform:translate(500px,125px)}15.0%,20.0%{transform:translate(566px,186px)}30.0%,35.0%{transform:translate(632px,118px)}45.0%,50.0%{transform:translate(560px,62px)}60.0%,65.0%{transform:translate(684px,52px)}75.0%,80.0%{transform:translate(748px,122px)}90.0%,95.0%{transform:translate(800px,88px)}100%{transform:translate(800px,88px)}}
+</style>
+<g fill="none" stroke="#30363d" stroke-width="1.5">
+<rect x="470" y="16" width="354" height="218"/><path d="M647 16V234"/><circle cx="647" cy="125" r="32"/>
+<path d="M470 66h54v118h-54M824 66h-54v118h54"/>
+</g>
+<path class="edge" pathLength="1" style="animation-delay:0.00s" d="M500,125L560,62"/>
+<path class="edge" pathLength="1" style="animation-delay:0.08s" d="M500,125L566,186"/>
+<path class="edge" pathLength="1" style="animation-delay:0.16s" d="M560,62L632,118"/>
+<path class="edge" pathLength="1" style="animation-delay:0.24s" d="M566,186L632,118"/>
+<path class="edge" pathLength="1" style="animation-delay:0.32s" d="M560,62L684,52"/>
+<path class="edge" pathLength="1" style="animation-delay:0.40s" d="M566,186L694,192"/>
+<path class="edge" pathLength="1" style="animation-delay:0.48s" d="M632,118L684,52"/>
+<path class="edge" pathLength="1" style="animation-delay:0.56s" d="M632,118L694,192"/>
+<path class="edge" pathLength="1" style="animation-delay:0.64s" d="M632,118L748,122"/>
+<path class="edge" pathLength="1" style="animation-delay:0.72s" d="M684,52L748,122"/>
+<path class="edge" pathLength="1" style="animation-delay:0.80s" d="M694,192L748,122"/>
+<path class="edge" pathLength="1" style="animation-delay:0.88s" d="M748,122L800,88"/>
+<path class="edge" pathLength="1" style="animation-delay:0.96s" d="M684,52L800,88"/>
+<circle cx="500" cy="125" r="7" fill="#5b9be6" stroke="#0d1117" stroke-width="2.5"/>
+<circle cx="560" cy="62" r="7" fill="#5b9be6" stroke="#0d1117" stroke-width="2.5"/>
+<circle cx="566" cy="186" r="7" fill="#5b9be6" stroke="#0d1117" stroke-width="2.5"/>
+<circle cx="632" cy="118" r="7" fill="#5b9be6" stroke="#0d1117" stroke-width="2.5"/>
+<circle cx="684" cy="52" r="7" fill="#5b9be6" stroke="#0d1117" stroke-width="2.5"/>
+<circle cx="694" cy="192" r="7" fill="#5b9be6" stroke="#0d1117" stroke-width="2.5"/>
+<circle cx="748" cy="122" r="7" fill="#5b9be6" stroke="#0d1117" stroke-width="2.5"/>
+<circle cx="800" cy="88" r="7" fill="#5b9be6" stroke="#0d1117" stroke-width="2.5"/>
+<circle class="ball" r="5" fill="#f0883e" stroke="#0d1117" stroke-width="1.5"/>
+<text x="0" y="122" font-size="50" font-weight="600" letter-spacing="-1" fill="#f0f6fc">Robin Assam</text>
+<text class="role r0" x="2" y="160" font-size="19" fill="#9198a1">Knowledge graphs for law and football</text>
+<text class="role r1" x="2" y="160" font-size="19" fill="#9198a1">Football analytics on event and tracking data</text>
+<text class="role r2" x="2" y="160" font-size="19" fill="#9198a1">Search systems measured against real test sets</text>
+</svg>
