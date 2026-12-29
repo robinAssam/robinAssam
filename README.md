@@ -1,11 +1,19 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" width="100%" alt="Robin Assam. Knowledge graphs for law and football, football analytics, and search systems measured against real test sets.">
+  <img src="assets/header-light.svg" width="100%" alt="Robin Assam. Knowledge graphs for Dutch statutory law and football analytics. An animated graph moves between linked law articles and a passing network on a pitch.">
 </picture>
 
 I build systems that turn dense material, such as statutory law or a full season of match data, into something you can question in plain language. Each project is documented step by step and evaluated, including where it falls short.
 
 ## Selected work
+
+### [Article Relationship Model](https://github.com/robinAssam/article-relationship-model)
+
+Search Dutch medical liability law with an everyday question and see why each article was found. Articles are split into their smallest legal units and connected in a graph, with a test set of 395 questions drawn from real court judgments. Work in progress.
+
+[Method](https://github.com/robinAssam/article-relationship-model/blob/main/docs/methodology/README.md)
+
+<img src="https://raw.githubusercontent.com/robinAssam/article-relationship-model/main/docs/screenshots/app_search.png" width="100%" alt="Articles ranked for a question about a hospital sued for a doctor's error, with a match score for each article">
 
 ### [Match Event Search](https://github.com/robinAssam/match-event-search)
 
@@ -23,17 +31,11 @@ Which team would win the ball at every spot on the pitch, computed from tracking
 
 <img src="https://raw.githubusercontent.com/robinAssam/spearman-pitch-control/main/outputs/animations/game2_goal2.gif" width="100%" alt="A counter-attack goal with the pitch-control surface: blue where Home would win the ball, orange where Away would">
 
-### [Article Relationship Model](https://github.com/robinAssam/article-relationship-model)
-
-Search Dutch medical liability law with an everyday question and see why each article was found. Articles are split into their smallest legal units and connected in a graph, with a test set of 395 questions drawn from real court judgments. Work in progress.
-
-[Method](https://github.com/robinAssam/article-relationship-model/blob/main/docs/methodology/README.md)
-
 ## Results
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
-  <img src="assets/results-light.svg" width="100%" alt="Match Event Search: LLM parser 30 of 31 questions correct, rule-based baseline 19 of 31. Pitch Control: 99% of passes arrived where the model gave 0.8 or more control, 61% where it gave 0.4 to 0.6 (one match). Article Relationship Model: 30 of 87 articles annotated.">
+  <img src="assets/results-light.svg" width="100%" alt="Article Relationship Model: 30 of 87 articles annotated. Match Event Search: LLM parser 30 of 31 questions correct, rule-based baseline 19 of 31. Pitch Control: 99% of passes arrived where the model gave 0.8 or more control, 61% where it gave 0.4 to 0.6 (one match).">
 </picture>
 
 ## Tools

@@ -3,14 +3,21 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 
 const NAME = 'Robin Assam';
+// Two lines while the legal graph shows, then two while the pitch shows.
 const LINES = [
-  'Knowledge graphs for law and football',
+  'Knowledge graphs for Dutch statutory law',
+  'Legal search tested on real court judgments',
   'Football analytics on event and tracking data',
-  'Search systems measured against real test sets',
+  'Match search in plain English',
 ];
 
 // Every bar is a published result: value / total, straight from the repo READMEs.
 const RESULTS = [
+  {
+    title: 'Article Relationship Model',
+    note: 'Work in progress: articles split into labelled atoms',
+    bars: [{ label: 'Articles annotated', value: 30, total: 87, text: '30 / 87' }],
+  },
   {
     title: 'Match Event Search',
     note: 'Questions answered correctly, out of 31',
@@ -27,11 +34,6 @@ const RESULTS = [
       { label: 'Control 0.4 to 0.6', value: 61, total: 100, text: '61%', muted: true },
     ],
   },
-  {
-    title: 'Article Relationship Model',
-    note: 'Work in progress: articles split into labelled atoms',
-    bars: [{ label: 'Articles annotated', value: 30, total: 87, text: '30 / 87' }],
-  },
 ];
 
 const THEMES = {
@@ -43,41 +45,72 @@ const W = 840;
 
 function header(t) {
   const H = 250;
-  // A passing network on a pitch: the ball follows the ROUTE, node to node.
-  const N = [[500, 125], [560, 62], [566, 186], [632, 118], [684, 52], [694, 192], [748, 122], [800, 88]];
-  const E = [[0, 1], [0, 2], [1, 3], [2, 3], [1, 4], [2, 5], [3, 4], [3, 5], [3, 6], [4, 6], [5, 6], [6, 7], [4, 7]];
-  const ROUTE = [0, 2, 3, 1, 4, 6, 7];
-  const slot = 90 / (ROUTE.length - 1);
-  const move = ROUTE.map((n, i) => {
-    const at = (i * slot).toFixed(1), hold = Math.min(i * slot + 5, 100).toFixed(1);
-    return `${at}%,${hold}%{transform:translate(${N[n][0]}px,${N[n][1]}px)}`;
+  // The same eight nodes form two graphs and move between them.
+  // LAW: articles 0, 5 and 7 (6:74, 6:163, 6:162) with some of their atoms, taken from
+  // the annotations in article-relationship-model. PITCH: a passing network.
+  const LAW = [[530, 62], [500, 204], [572, 162], [651, 118], [724, 162], [645, 62], [796, 204], [762, 62]];
+  const PITCH = [[500, 125], [560, 62], [566, 186], [632, 118], [684, 52], [694, 192], [748, 122], [800, 88]];
+  const ARTICLES = { 0: 'Art. 6:74', 5: 'Art. 6:163', 7: 'Art. 6:162' };
+  // own: article to its atom. shared: atoms with a label in common. pass: pitch only.
+  const EDGES = [
+    [0, 1, 'own'], [0, 2, 'own'], [5, 3, 'own'], [7, 4, 'own'], [7, 6, 'own'],
+    [2, 3, 'shared'], [3, 4, 'shared'], [1, 4, 'shared'],
+    [1, 3, 'pass'], [2, 5, 'pass'], [3, 6, 'pass'], [4, 6, 'pass'], [5, 6, 'pass'],
+  ];
+  // Loop in percent: law until A, pitch from B to C, then back to law at 100.
+  const LOOP = 26, A = 42, B = 50, C = 92;
+  const two = (law, pitch) => `0%,${A}%{${law}}${B}%,${C}%{${pitch}}100%{${law}}`;
+  const at = ([x, y]) => `transform:translate(${x}px,${y}px)`;
+  // A unit diagonal stretched between two nodes stays attached to both while they move.
+  const span = (P, a, b) => `${at(P[a])} scale(${P[b][0] - P[a][0]},${P[b][1] - P[a][1]})`;
+  const walk = (P, route, from, to) => route.map((n, i) => {
+    const step = (to - from) / (route.length - 1), k = from + i * step;
+    const hold = i === route.length - 1 ? '' : `,${(k + step * 0.35).toFixed(1)}%`;
+    return `${k.toFixed(1)}%${hold}{${at(P[n])}}`;
   }).join('');
-  const last = N[ROUTE.at(-1)];
-  const n = LINES.length, on = 100 / n;
+  const half = A / 2;
+  const slots = [[0, half], [half, A], [B - 1, B + half], [B + half, C]];
+  const line = ([from, to], i) => i === 0
+    ? `0%,${to - 2}%{opacity:1}${to}%,97%{opacity:0}100%{opacity:1}`
+    : `0%,${from}%{opacity:0}${from + 2}%,${to - 2}%{opacity:1}${to}%,100%{opacity:0}`;
+  const style = { own: 'stroke-opacity:.6;stroke-dasharray:4 0', shared: 'stroke-opacity:.9;stroke-dasharray:2 4', pass: 'stroke-opacity:0;stroke-dasharray:4 0' };
+  const inPitch = 'stroke-opacity:.5;stroke-dasharray:4 0';
+  const node = (P, i, k) => `${at(P[i])} scale(${k})`;
+  const size = i => (i in ARTICLES ? 1.5 : 1);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${NAME}. ${LINES.join('. ')}.">
 <style>
 text{${FONT}}
-.role{opacity:0}.role.r0{opacity:1}
-.edge{stroke:${t.accent};stroke-opacity:.45;stroke-width:1.5}
-.ball{transform:translate(${last[0]}px,${last[1]}px)}
+.role,.pitch{opacity:0}.r0{opacity:1}
+.edge{fill:none;stroke:${t.accent};stroke-width:1.5px;vector-effect:non-scaling-stroke}
+${EDGES.map(([a, b, k], i) => `.e${i}{${span(LAW, a, b)};${style[k]}}`).join('\n')}
+${LAW.map((_, i) => `.n${i}{${node(LAW, i, size(i))}}`).join('\n')}
+.ball{${at(LAW[7])}}
 @media (prefers-reduced-motion:no-preference){
-.role{animation:role ${n * 4}s infinite both}
-${LINES.map((_, i) => `.r${i}{animation-delay:${i * 4}s}`).join('')}
-.role.r0{opacity:0}
-.edge{stroke-dasharray:1;animation:draw 1.2s ease-out both}
-.ball{animation:pass 9s ease-in-out infinite}
+.role,.pitch,.law,.edge,.node,.ball{animation-duration:${LOOP}s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.pitch{animation-name:pitch}.law{animation-name:law}.ball{animation-name:ball}
+${LINES.map((_, i) => `.r${i}{animation-name:r${i}}`).join('')}
+${EDGES.map((_, i) => `.e${i}{animation-name:e${i}}`).join('')}
+${LAW.map((_, i) => `.n${i}{animation-name:n${i}}`).join('')}
 }
-@keyframes role{0%{opacity:0}3%{opacity:1}${(on - 3).toFixed(1)}%{opacity:1}${on.toFixed(1)}%{opacity:0}100%{opacity:0}}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes pass{${move}100%{transform:translate(${last[0]}px,${last[1]}px)}}
+@keyframes pitch{${two('opacity:0', 'opacity:1')}}
+@keyframes law{0%,${A - 1}%{opacity:1}${A + 3}%,97%{opacity:0}100%{opacity:1}}
+${slots.map((s, i) => `@keyframes r${i}{${line(s, i)}}`).join('\n')}
+${EDGES.map(([a, b, k], i) => `@keyframes e${i}{${two(`${span(LAW, a, b)};${style[k]}`, `${span(PITCH, a, b)};${inPitch}`)}}`).join('\n')}
+${LAW.map((_, i) => `@keyframes n${i}{${two(node(LAW, i, size(i)), node(PITCH, i, 1))}}`).join('\n')}
+@keyframes ball{${walk(LAW, [7, 4, 3, 2, 0], 0, A)}${walk(PITCH, [0, 2, 3, 1, 4, 6, 7], B, C)}100%{${at(LAW[7])}}}
 </style>
-<g fill="none" stroke="${t.line}" stroke-width="1.5">
+<g class="pitch" fill="none" stroke="${t.line}" stroke-width="1.5">
 <rect x="470" y="16" width="354" height="218"/><path d="M647 16V234"/><circle cx="647" cy="125" r="32"/>
 <path d="M470 66h54v118h-54M824 66h-54v118h54"/>
 </g>
-${E.map(([a, b], i) => `<path class="edge" pathLength="1" style="animation-delay:${(i * 0.08).toFixed(2)}s" d="M${N[a]}L${N[b]}"/>`).join('\n')}
-${N.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="${t.accent}" stroke="${t.bg}" stroke-width="2.5"/>`).join('\n')}
+${EDGES.map((_, i) => `<path class="edge e${i}" d="M0 0L1 1"/>`).join('\n')}
+${LAW.map((_, i) => `<circle class="node n${i}" r="7" fill="${t.accent}" stroke="${t.bg}" stroke-width="2.5"/>`).join('\n')}
 <circle class="ball" r="5" fill="${t.ball}" stroke="${t.bg}" stroke-width="1.5"/>
+<g class="law" text-anchor="middle">
+${Object.entries(ARTICLES).map(([i, l]) => `<text x="${LAW[i][0]}" y="${LAW[i][1] - 24}" font-size="17" font-weight="600" fill="${t.ink}">${l}</text>`).join('\n')}
+<text x="651" y="152" font-size="15" fill="${t.sub}">damage</text>
+<text x="651" y="202" font-size="15" fill="${t.sub}">attribution</text>
+</g>
 <text x="0" y="122" font-size="50" font-weight="600" letter-spacing="-1" fill="${t.ink}">${NAME}</text>
 ${LINES.map((l, i) => `<text class="role r${i}" x="2" y="160" font-size="19" fill="${t.sub}">${l}</text>`).join('\n')}
 </svg>\n`;
