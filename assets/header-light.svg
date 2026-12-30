@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" width="840" height="250" role="img" aria-label="Robin Assam. Knowledge graphs for Dutch statutory law. Legal search tested on real court judgments. Football analytics on event and tracking data. Match search in plain English.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" width="840" height="250" role="img" aria-label="Robin Assam. Knowledge graphs for Dutch statutory law. Legal search tested on real court judgments. Football analytics on event and tracking data. Computer vision from match video to pitch map.">
 <style>
 text{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}
 .role,.pitch{opacity:0}.r0{opacity:1}
@@ -98,5 +98,5 @@ text{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,san
 <text class="role r0" x="2" y="160" font-size="19" fill="#59636e">Knowledge graphs for Dutch statutory law</text>
 <text class="role r1" x="2" y="160" font-size="19" fill="#59636e">Legal search tested on real court judgments</text>
 <text class="role r2" x="2" y="160" font-size="19" fill="#59636e">Football analytics on event and tracking data</text>
-<text class="role r3" x="2" y="160" font-size="19" fill="#59636e">Match search in plain English</text>
+<text class="role r3" x="2" y="160" font-size="19" fill="#59636e">Computer vision from match video to pitch map</text>
 </svg>

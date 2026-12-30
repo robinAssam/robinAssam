@@ -8,7 +8,7 @@ const LINES = [
   'Knowledge graphs for Dutch statutory law',
   'Legal search tested on real court judgments',
   'Football analytics on event and tracking data',
-  'Match search in plain English',
+  'Computer vision from match video to pitch map',
 ];
 
 // Every bar is a published result: value / total, straight from the repo READMEs.
@@ -19,19 +19,19 @@ const RESULTS = [
     bars: [{ label: 'Articles annotated', value: 30, total: 87, text: '30 / 87' }],
   },
   {
+    title: 'Football Alternative Scenarios',
+    note: 'Work in progress: automatic tracking on the first clip, before corrections',
+    bars: [
+      { label: 'Players within 4 m', value: 99.2, total: 100, text: '99%' },
+      { label: 'Ball detected', value: 93, total: 100, text: '93%' },
+    ],
+  },
+  {
     title: 'Match Event Search',
     note: 'Questions answered correctly, out of 31',
     bars: [
       { label: 'LLM parser', value: 30, total: 31, text: '30 / 31' },
       { label: 'Rule-based baseline', value: 19, total: 31, text: '19 / 31', muted: true },
-    ],
-  },
-  {
-    title: 'Spearman Pitch Control',
-    note: 'Passes that arrived, by control the model gave the passing team (one match)',
-    bars: [
-      { label: 'Control 0.8 or more', value: 99, total: 100, text: '99%' },
-      { label: 'Control 0.4 to 0.6', value: 61, total: 100, text: '61%', muted: true },
     ],
   },
 ];
