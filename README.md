@@ -3,7 +3,7 @@
   <img src="assets/header-light.svg" width="100%" alt="Ahmed Mukhtar (Robin). Knowledge graphs for Dutch statutory law and football analytics. An animated graph moves between linked law articles and a passing network on a pitch.">
 </picture>
 
-I build systems that turn dense material, such as statutory law, match video or a full season of event data, into something you can explore and question. Each project is documented step by step and evaluated, including where it falls short.
+I build systems that turn dense material, such as statutory law, match video or a full season of event data, into something you can explore and question. 
 
 [LinkedIn](https://www.linkedin.com/in/ahmed-mukhtar-852534259/)
 
