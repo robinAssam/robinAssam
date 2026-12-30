@@ -1,4 +1,4 @@
-<img src="assets/header.svg" width="100%" alt="Ahmed Mukhtar (Robin). Knowledge graphs for Dutch statutory law and football analytics. An animated graph moves between linked law articles and a passing network on a pitch.">
+<img src="assets/header.svg" width="100%" alt="Ahmed Assam (Robin). Knowledge graphs for Dutch statutory law and football analytics. An animated graph moves between linked law articles and a passing network on a pitch.">
 
 I build systems that turn dense material, such as statutory law, match video or a full season of event data, into something you can explore and question. 
 
