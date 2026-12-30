@@ -1,4 +1,5 @@
-// Generates the animated SVGs in assets/, one light and one dark version each.
+// Generates the animated SVGs in assets/, as framed cards in one colour theme.
+// They look the same on GitHub's light and dark pages.
 // Edit the text and numbers below, then run: node scripts/build.mjs
 import { writeFileSync, mkdirSync } from 'node:fs';
 
@@ -37,12 +38,15 @@ const RESULTS = [
   },
 ];
 
-const THEMES = {
-  light: { ink: '#1f2328', sub: '#59636e', line: '#d1d9e0', track: '#e6eaef', accent: '#1f5fa8', muted: '#8b98a7', ball: '#d1661a', bg: '#ffffff' },
-  dark: { ink: '#f0f6fc', sub: '#9198a1', line: '#30363d', track: '#21262d', accent: '#5b9be6', muted: '#6b7785', ball: '#f0883e', bg: '#0d1117' },
+// "Navy and blue", the theme that all three project apps share.
+const THEME = {
+  bg: '#0b1430', line: '#30427f', track: '#1f2e63', ink: '#eef2ff', sub: '#a5b3dc',
+  accent: '#7fa5ff', muted: '#6b7bab', ball: '#f0834f',
 };
 const FONT = `font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif`;
-const W = 840;
+const W = 840, PAD = 30; // drawing width, and the space between it and the card's edge
+const size = H => `viewBox="${-PAD} ${-PAD} ${W + 2 * PAD} ${H + 2 * PAD}" width="${W + 2 * PAD}" height="${H + 2 * PAD}"`;
+const card = (t, H) => `<rect x="${1 - PAD}" y="${1 - PAD}" width="${W + 2 * PAD - 2}" height="${H + 2 * PAD - 2}" rx="12" fill="${t.bg}" stroke="${t.line}" stroke-width="1.5"/>`;
 
 function header(t) {
   const H = 250;
@@ -77,14 +81,14 @@ function header(t) {
   const style = { own: 'stroke-opacity:.6;stroke-dasharray:4 0', shared: 'stroke-opacity:.9;stroke-dasharray:2 4', pass: 'stroke-opacity:0;stroke-dasharray:4 0' };
   const inPitch = 'stroke-opacity:.5;stroke-dasharray:4 0';
   const node = (P, i, k) => `${at(P[i])} scale(${k})`;
-  const size = i => (i in ARTICLES ? 1.5 : 1);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${NAME} (${ALIAS}). ${LINES.join('. ')}.">
+  const scale = i => (i in ARTICLES ? 1.5 : 1);
+  return `<svg xmlns="http://www.w3.org/2000/svg" ${size(H)} role="img" aria-label="${NAME} (${ALIAS}). ${LINES.join('. ')}.">
 <style>
 text{${FONT}}
 .role,.pitch{opacity:0}.r0{opacity:1}
 .edge{fill:none;stroke:${t.accent};stroke-width:1.5px;vector-effect:non-scaling-stroke}
 ${EDGES.map(([a, b, k], i) => `.e${i}{${span(LAW, a, b)};${style[k]}}`).join('\n')}
-${LAW.map((_, i) => `.n${i}{${node(LAW, i, size(i))}}`).join('\n')}
+${LAW.map((_, i) => `.n${i}{${node(LAW, i, scale(i))}}`).join('\n')}
 .ball{${at(LAW[7])}}
 @media (prefers-reduced-motion:no-preference){
 .role,.pitch,.law,.edge,.node,.ball{animation-duration:${LOOP}s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
@@ -97,9 +101,10 @@ ${LAW.map((_, i) => `.n${i}{animation-name:n${i}}`).join('')}
 @keyframes law{0%,${A - 1}%{opacity:1}${A + 3}%,97%{opacity:0}100%{opacity:1}}
 ${slots.map((s, i) => `@keyframes r${i}{${line(s, i)}}`).join('\n')}
 ${EDGES.map(([a, b, k], i) => `@keyframes e${i}{${two(`${span(LAW, a, b)};${style[k]}`, `${span(PITCH, a, b)};${inPitch}`)}}`).join('\n')}
-${LAW.map((_, i) => `@keyframes n${i}{${two(node(LAW, i, size(i)), node(PITCH, i, 1))}}`).join('\n')}
+${LAW.map((_, i) => `@keyframes n${i}{${two(node(LAW, i, scale(i)), node(PITCH, i, 1))}}`).join('\n')}
 @keyframes ball{${walk(LAW, [7, 4, 3, 2, 0], 0, A)}${walk(PITCH, [0, 2, 3, 1, 4, 6, 7], B, C)}100%{${at(LAW[7])}}}
 </style>
+${card(t, H)}
 <g class="pitch" fill="none" stroke="${t.line}" stroke-width="1.5">
 <rect x="470" y="16" width="354" height="218"/><path d="M647 16V234"/><circle cx="647" cy="125" r="32"/>
 <path d="M470 66h54v118h-54M824 66h-54v118h54"/>
@@ -138,19 +143,18 @@ function results(t) {
   });
   const H = y - 12;
   const label = RESULTS.map(g => `${g.title}, ${g.note}: ${g.bars.map(b => `${b.label} ${b.text}`).join(', ')}`).join('. ');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${label}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" ${size(H)} role="img" aria-label="${label}">
 <style>
 text{${FONT}}
 .bar{transform-box:fill-box;transform-origin:left}
 @media (prefers-reduced-motion:no-preference){.bar{animation:fill 1.4s cubic-bezier(.2,.7,.2,1) both}}
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 </style>
+${card(t, H)}
 ${out}</svg>\n`;
 }
 
 const dir = new URL('../assets/', import.meta.url);
 mkdirSync(dir, { recursive: true });
-for (const [name, t] of Object.entries(THEMES)) {
-  writeFileSync(new URL(`header-${name}.svg`, dir), header(t));
-  writeFileSync(new URL(`results-${name}.svg`, dir), results(t));
-}
+writeFileSync(new URL('header.svg', dir), header(THEME));
+writeFileSync(new URL('results.svg', dir), results(THEME));

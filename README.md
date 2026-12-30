@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" width="100%" alt="Ahmed Mukhtar (Robin). Knowledge graphs for Dutch statutory law and football analytics. An animated graph moves between linked law articles and a passing network on a pitch.">
-</picture>
+<img src="assets/header.svg" width="100%" alt="Ahmed Mukhtar (Robin). Knowledge graphs for Dutch statutory law and football analytics. An animated graph moves between linked law articles and a passing network on a pitch.">
 
 I build systems that turn dense material, such as statutory law, match video or a full season of event data, into something you can explore and question. 
 
@@ -15,7 +12,7 @@ Search Dutch medical liability law with an everyday question and see why each ar
 
 [Method](https://github.com/robinAssam/article-relationship-model/blob/main/docs/methodology/README.md)
 
-<img src="https://raw.githubusercontent.com/robinAssam/article-relationship-model/main/docs/screenshots/app_search.png" width="100%" alt="Articles ranked for a question about a hospital sued for a doctor's error, with a match score for each article">
+<img src="assets/statute-navigator.png" width="100%" alt="Articles ranked for a question about a hospital sued for a doctor's error, with the text and match score of the top two">
 
 ### [Football Alternative Scenarios](https://github.com/robinAssam/football-alternative-scenarios)
 
@@ -25,7 +22,9 @@ The pass model builds on my [pitch-control model](https://github.com/robinAssam/
 
 [Live demo](https://football-alternative-scenarios.onrender.com) (can take a minute to wake up) · [Tracking](https://github.com/robinAssam/football-alternative-scenarios/blob/main/docs/methodology/06_tracking.md) · [Pass model](https://github.com/robinAssam/football-alternative-scenarios/blob/main/docs/methodology/04_pass_model.md)
 
-<img src="https://raw.githubusercontent.com/robinAssam/football-alternative-scenarios/main/docs/images/our_tracking.jpg" width="75%" alt="The match video beside a 2D pitch, with an imagined pass compared with the real one">
+<img src="assets/football-alternative-scenarios.gif" width="100%" alt="The match video above a 2D pitch that follows it, then an imagined pass compared with the real one">
+
+<sub>Match video: <a href="https://huggingface.co/datasets/atomscott/soccertrack-v2">SoccerTrack v2</a>, CC BY 4.0</sub>
 
 ### [Match Event Search](https://github.com/robinAssam/match-event-search)
 
@@ -33,14 +32,11 @@ Search a football season in plain English. 137,765 StatsBomb events from Leverku
 
 [Live demo](https://match-event-search.streamlit.app/) · [How it was evaluated](https://github.com/robinAssam/match-event-search/blob/main/docs/methodology/07_evaluation.md)
 
-<img src="https://raw.githubusercontent.com/robinAssam/match-event-search/main/docs/images/demo.gif" width="100%" alt="Asking a question, stepping through a goal on the pitch, and finding similar situations">
+<img src="assets/match-event-search.gif" width="100%" alt="Asking a question, stepping through a goal on the pitch, and finding similar situations">
 
 ## Results
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
-  <img src="assets/results-light.svg" width="100%" alt="Article Relationship Model: 30 of 87 articles annotated. Football Alternative Scenarios, automatic tracking on the first clip: 99% of players within 4 m of their label, ball detected in 93% of frames. Match Event Search: LLM parser 30 of 31 questions correct, rule-based baseline 19 of 31.">
-</picture>
+<img src="assets/results.svg" width="100%" alt="Article Relationship Model: 30 of 87 articles annotated. Football Alternative Scenarios, automatic tracking on the first clip: 99% of players within 4 m of their label, ball detected in 93% of frames. Match Event Search: LLM parser 30 of 31 questions correct, rule-based baseline 19 of 31.">
 
 ## Tools
 
