@@ -3,7 +3,7 @@
 // Edit the text and numbers below, then run: node scripts/build.mjs
 import { writeFileSync, mkdirSync } from 'node:fs';
 
-const NAME = 'Ahmed Mukhtar';
+const NAME = 'Ahmed Assam';
 const ALIAS = 'Robin';
 // Two lines while the legal graph shows, then two while the pitch shows.
 const LINES = [
