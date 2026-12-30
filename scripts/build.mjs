@@ -2,7 +2,8 @@
 // Edit the text and numbers below, then run: node scripts/build.mjs
 import { writeFileSync, mkdirSync } from 'node:fs';
 
-const NAME = 'Robin Assam';
+const NAME = 'Ahmed Mukhtar';
+const ALIAS = 'Robin';
 // Two lines while the legal graph shows, then two while the pitch shows.
 const LINES = [
   'Knowledge graphs for Dutch statutory law',
@@ -77,7 +78,7 @@ function header(t) {
   const inPitch = 'stroke-opacity:.5;stroke-dasharray:4 0';
   const node = (P, i, k) => `${at(P[i])} scale(${k})`;
   const size = i => (i in ARTICLES ? 1.5 : 1);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${NAME}. ${LINES.join('. ')}.">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${NAME} (${ALIAS}). ${LINES.join('. ')}.">
 <style>
 text{${FONT}}
 .role,.pitch{opacity:0}.r0{opacity:1}
@@ -111,8 +112,9 @@ ${Object.entries(ARTICLES).map(([i, l]) => `<text x="${LAW[i][0]}" y="${LAW[i][1
 <text x="651" y="152" font-size="15" fill="${t.sub}">damage</text>
 <text x="651" y="202" font-size="15" fill="${t.sub}">attribution</text>
 </g>
-<text x="0" y="122" font-size="50" font-weight="600" letter-spacing="-1" fill="${t.ink}">${NAME}</text>
-${LINES.map((l, i) => `<text class="role r${i}" x="2" y="160" font-size="19" fill="${t.sub}">${l}</text>`).join('\n')}
+<text x="0" y="108" font-size="50" font-weight="600" letter-spacing="-1" fill="${t.ink}">${NAME}</text>
+<text x="2" y="142" font-size="25" fill="${t.accent}">${ALIAS}</text>
+${LINES.map((l, i) => `<text class="role r${i}" x="2" y="178" font-size="19" fill="${t.sub}">${l}</text>`).join('\n')}
 </svg>\n`;
 }
 
