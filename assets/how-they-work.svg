@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 900 392" width="900" height="392" role="img" aria-label="Article Relationship Model: Law text (Official Civil Code), then Atoms (One legal meaning each), then Graph (Shared labels, references), then Ranked articles (With the reason for each). Football Alternative Scenarios: Match video (One wide camera), then Tracking (Players and ball), then 2D pitch (Positions in metres), then Compared passes (Safety and worth).">
+<style>
+text{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}
+.box{fill:#1a1816;stroke:#3b3731;stroke-width:1.5}
+.icon{fill:none;stroke:#dcb878;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f{fill:#dcb878}.b{fill:#5f9be0;stroke:#5f9be0}.d{stroke-dasharray:1 5}
+.arrow{fill:none;stroke:#aaa69e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){.box{animation:step 8s ease-in-out infinite}}
+@keyframes step{0%{stroke:#3b3731}6%,22%{stroke:#dcb878}32%,100%{stroke:#3b3731}}
+</style>
+<rect x="-29" y="-29" width="898" height="390" rx="12" fill="#0f0e0d" stroke="#3b3731" stroke-width="1.5"/>
+<text x="0" y="17" font-size="20" style="font-family:Georgia,'Times New Roman',serif" fill="#fafaf9">Article Relationship Model</text>
+<rect class="box" style="animation-delay:0s" x="0" y="34" width="186" height="118" rx="9"/>
+<g class="icon" transform="translate(16 50)"><path d="M6 2h32v28H6zM12 10h20M12 16h20M12 22h12"/></g>
+<text x="16" y="110" font-size="18" font-weight="600" fill="#fafaf9">Law text</text>
+<text x="16" y="133" font-size="14" fill="#aaa69e">Official Civil Code</text>
+<path class="arrow" d="M191 93h21m-5 -5l5 5l-5 5"/>
+<rect class="box" style="animation-delay:2s" x="218" y="34" width="186" height="118" rx="9"/>
+<g class="icon" transform="translate(234 50)"><rect x="2" y="2" width="40" height="7" rx="3.5"/><rect x="2" y="12.5" width="26" height="7" rx="3.5"/><rect x="2" y="23" width="33" height="7" rx="3.5"/></g>
+<text x="234" y="110" font-size="18" font-weight="600" fill="#fafaf9">Atoms</text>
+<text x="234" y="133" font-size="14" fill="#aaa69e">One legal meaning each</text>
+<path class="arrow" d="M409 93h21m-5 -5l5 5l-5 5"/>
+<rect class="box" style="animation-delay:4s" x="436" y="34" width="186" height="118" rx="9"/>
+<g class="icon" transform="translate(452 50)"><path class="d" d="M8 25L22 6L37 22M8 25L37 22"/><circle class="f" cx="22" cy="6" r="5"/><circle class="f" cx="8" cy="25" r="4"/><circle class="f" cx="37" cy="22" r="4"/></g>
+<text x="452" y="110" font-size="18" font-weight="600" fill="#fafaf9">Graph</text>
+<text x="452" y="133" font-size="14" fill="#aaa69e">Shared labels, references</text>
+<path class="arrow" d="M627 93h21m-5 -5l5 5l-5 5"/>
+<rect class="box" style="animation-delay:6s" x="654" y="34" width="186" height="118" rx="9"/>
+<g class="icon" transform="translate(670 50)"><path stroke-width="6" d="M2 5H42"/><path stroke-width="6" stroke-opacity=".55" d="M2 16H24"/><path stroke-width="6" stroke-opacity=".3" d="M2 27H15"/></g>
+<text x="670" y="110" font-size="18" font-weight="600" fill="#fafaf9">Ranked articles</text>
+<text x="670" y="133" font-size="14" fill="#aaa69e">With the reason for each</text>
+<text x="0" y="193" font-size="20" style="font-family:Georgia,'Times New Roman',serif" fill="#fafaf9">Football Alternative Scenarios</text>
+<rect class="box" style="animation-delay:0s" x="0" y="210" width="186" height="118" rx="9"/>
+<g class="icon" transform="translate(16 226)"><rect x="2" y="3" width="40" height="26" rx="3"/><path class="f" d="M18 10l10 6l-10 6z"/></g>
+<text x="16" y="286" font-size="18" font-weight="600" fill="#fafaf9">Match video</text>
+<text x="16" y="309" font-size="14" fill="#aaa69e">One wide camera</text>
+<path class="arrow" d="M191 269h21m-5 -5l5 5l-5 5"/>
+<rect class="box" style="animation-delay:2s" x="218" y="210" width="186" height="118" rx="9"/>
+<g class="icon" transform="translate(234 226)"><path d="M2 9V2h7M35 2h7v7M42 23v7h-7M9 30H2v-7"/><circle class="f" cx="22" cy="10" r="3.5"/><path d="M15 24c0-10 14-10 14 0"/></g>
+<text x="234" y="286" font-size="18" font-weight="600" fill="#fafaf9">Tracking</text>
+<text x="234" y="309" font-size="14" fill="#aaa69e">Players and ball</text>
+<path class="arrow" d="M409 269h21m-5 -5l5 5l-5 5"/>
+<rect class="box" style="animation-delay:4s" x="436" y="210" width="186" height="118" rx="9"/>
+<g class="icon" transform="translate(452 226)"><path d="M2 2h40v28H2zM22 2v28M2 9h7v14H2M42 9h-7v14h7"/><circle cx="22" cy="16" r="5"/></g>
+<text x="452" y="286" font-size="18" font-weight="600" fill="#fafaf9">2D pitch</text>
+<text x="452" y="309" font-size="14" fill="#aaa69e">Positions in metres</text>
+<path class="arrow" d="M627 269h21m-5 -5l5 5l-5 5"/>
+<rect class="box" style="animation-delay:6s" x="654" y="210" width="186" height="118" rx="9"/>
+<g class="icon" transform="translate(670 226)"><path class="d" d="M8 25L38 27"/><path d="M8 25L32 7"/><circle class="f" cx="8" cy="25" r="4"/><circle class="f" cx="34" cy="6" r="4"/><circle class="b" cx="39" cy="27" r="3"/></g>
+<text x="670" y="286" font-size="18" font-weight="600" fill="#fafaf9">Compared passes</text>
+<text x="670" y="309" font-size="14" fill="#aaa69e">Safety and worth</text>
+</svg>

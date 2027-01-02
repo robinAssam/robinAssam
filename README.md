@@ -1,6 +1,6 @@
 <img src="assets/header.svg" width="100%" alt="Ahmed Assam (Robin). Knowledge graphs for Dutch statutory law and football analytics. An animated graph moves between linked law articles and a passing network on a pitch.">
 
-I build systems that turn dense material, such as statutory law, match video or a full season of event data, into something you can explore and question. 
+I build systems that turn dense material, such as statutory law or match video, into something you can explore and question. 
 
 [LinkedIn](https://www.linkedin.com/in/ahmed-mukhtar-852534259/)
 
@@ -12,40 +12,32 @@ Search Dutch medical liability law with an everyday question and see why each ar
 
 [Method](https://github.com/robinAssam/article-relationship-model/blob/main/docs/methodology/README.md)
 
-<img src="assets/statute-navigator.png" width="100%" alt="Articles ranked for a question about a hospital sued for a doctor's error, with the text and match score of the top two">
+<img src="assets/statute-navigator.gif" width="100%" alt="The app's start page, then the articles found for a hospital sued for a doctor's error, why the best one scored 0.92, and a network of linked articles">
 
 ### [Football Alternative Scenarios](https://github.com/robinAssam/football-alternative-scenarios)
 
-Turn a football clip into a bird's-eye view, pause it, and compare the pass that was played with safer or more valuable ones. Players and ball are tracked from the video, and each pass gets a chance of arriving with an uncertainty range. Work in progress, on one clip so far.
+Turn a football clip into a bird's-eye view, pause it, and compare the pass that was played with safer or more valuable ones. Players and ball are tracked from the video, and each pass gets a chance of arriving with an uncertainty range. Work in progress, tried on three clips from one ground so far.
 
 The pass model builds on my [pitch-control model](https://github.com/robinAssam/spearman-pitch-control), written from scratch and about 30 times faster than the reference implementation it was validated against.
 
 [Live demo](https://football-alternative-scenarios.onrender.com) (can take a minute to wake up) · [Tracking](https://github.com/robinAssam/football-alternative-scenarios/blob/main/docs/methodology/06_tracking.md) · [Pass model](https://github.com/robinAssam/football-alternative-scenarios/blob/main/docs/methodology/04_pass_model.md)
 
-<img src="assets/football-alternative-scenarios.gif" width="100%" alt="The match video above a 2D pitch that follows it, then an imagined pass compared with the real one">
+<img src="assets/football-alternative-scenarios.gif" width="100%" alt="The match video above a 2D pitch that follows it, then a suggested pass compared with the real one, and which team controls each part of the pitch">
 
 <sub>Match video: <a href="https://huggingface.co/datasets/atomscott/soccertrack-v2">SoccerTrack v2</a>, CC BY 4.0</sub>
 
-### [Match Event Search](https://github.com/robinAssam/match-event-search)
+## How they work
 
-Search a football season in plain English. 137,765 StatsBomb events from Leverkusen's 2023/24 season, tagged, linked in a graph and queried through a validated JSON format.
-
-[Live demo](https://match-event-search.streamlit.app/) · [How it was evaluated](https://github.com/robinAssam/match-event-search/blob/main/docs/methodology/07_evaluation.md)
-
-<img src="assets/match-event-search.gif" width="100%" alt="Asking a question, stepping through a goal on the pitch, and finding similar situations">
-
-## Results
-
-<img src="assets/results.svg" width="100%" alt="Article Relationship Model: 30 of 87 articles annotated. Football Alternative Scenarios, automatic tracking on the first clip: 99% of players within 4 m of their label, ball detected in 93% of frames. Match Event Search: LLM parser 30 of 31 questions correct, rule-based baseline 19 of 31.">
+<img src="assets/how-they-work.svg" width="100%" alt="Article Relationship Model: law text is split into atoms, linked in a graph and searched for ranked articles with reasons. Football Alternative Scenarios: match video is tracked, mapped to a 2D pitch and used to compare passes.">
 
 ## Tools
 
 | Area | Used in these projects |
 |:--|:--|
 | Data and modelling | Python, NumPy, pandas, SciPy, scikit-learn |
-| Language and retrieval | Anthropic API, spaCy, sentence-transformers, BM25 |
+| Language and retrieval | Anthropic API, sentence-transformers, BM25 |
 | Computer vision | OpenCV, ONNX Runtime, RF-DETR, ByteTrack |
 | Graphs | NetworkX |
-| Visualisation | Matplotlib, mplsoccer, Plotly |
+| Visualisation | Matplotlib, Plotly |
 | Apps and deployment | FastAPI, React, TypeScript, Streamlit, Docker |
 | Testing and notebooks | pytest, GitHub Actions, Jupyter |

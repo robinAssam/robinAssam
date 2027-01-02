@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 900 310" width="900" height="310" role="img" aria-label="Ahmed Assam (Robin). Knowledge graphs for Dutch statutory law. Legal search tested on real court judgments. Football analytics on event and tracking data. Computer vision from match video to pitch map.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 900 310" width="900" height="310" role="img" aria-label="Ahmed Assam (Robin). Knowledge graphs for Dutch statutory law. Legal search tested on real court judgments. Football analytics on tracking data. Computer vision from match video to pitch map.">
 <style>
 text{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}
 .role,.pitch{opacity:0}.r0{opacity:1}
-.edge{fill:none;stroke:#7fa5ff;stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.edge{fill:none;stroke:#dcb878;stroke-width:1.5px;vector-effect:non-scaling-stroke}
 .e0{transform:translate(530px,62px) scale(-30,142);stroke-opacity:.6;stroke-dasharray:4 0}
 .e1{transform:translate(530px,62px) scale(42,100);stroke-opacity:.6;stroke-dasharray:4 0}
 .e2{transform:translate(645px,62px) scale(6,56);stroke-opacity:.6;stroke-dasharray:4 0}
@@ -61,8 +61,8 @@ text{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,san
 @keyframes n7{0%,42%{transform:translate(762px,62px) scale(1.5)}50%,92%{transform:translate(800px,88px) scale(1)}100%{transform:translate(762px,62px) scale(1.5)}}
 @keyframes ball{0.0%,3.7%{transform:translate(762px,62px)}10.5%,14.2%{transform:translate(724px,162px)}21.0%,24.7%{transform:translate(651px,118px)}31.5%,35.2%{transform:translate(572px,162px)}42.0%{transform:translate(530px,62px)}50.0%,52.5%{transform:translate(500px,125px)}57.0%,59.5%{transform:translate(566px,186px)}64.0%,66.5%{transform:translate(632px,118px)}71.0%,73.5%{transform:translate(560px,62px)}78.0%,80.5%{transform:translate(684px,52px)}85.0%,87.5%{transform:translate(748px,122px)}92.0%{transform:translate(800px,88px)}100%{transform:translate(762px,62px)}}
 </style>
-<rect x="-29" y="-29" width="898" height="308" rx="12" fill="#0b1430" stroke="#30427f" stroke-width="1.5"/>
-<g class="pitch" fill="none" stroke="#30427f" stroke-width="1.5">
+<rect x="-29" y="-29" width="898" height="308" rx="12" fill="#0f0e0d" stroke="#3b3731" stroke-width="1.5"/>
+<g class="pitch" fill="none" stroke="#3b3731" stroke-width="1.5">
 <rect x="470" y="16" width="354" height="218"/><path d="M647 16V234"/><circle cx="647" cy="125" r="32"/>
 <path d="M470 66h54v118h-54M824 66h-54v118h54"/>
 </g>
@@ -79,26 +79,26 @@ text{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,san
 <path class="edge e10" d="M0 0L1 1"/>
 <path class="edge e11" d="M0 0L1 1"/>
 <path class="edge e12" d="M0 0L1 1"/>
-<circle class="node n0" r="7" fill="#7fa5ff" stroke="#0b1430" stroke-width="2.5"/>
-<circle class="node n1" r="7" fill="#7fa5ff" stroke="#0b1430" stroke-width="2.5"/>
-<circle class="node n2" r="7" fill="#7fa5ff" stroke="#0b1430" stroke-width="2.5"/>
-<circle class="node n3" r="7" fill="#7fa5ff" stroke="#0b1430" stroke-width="2.5"/>
-<circle class="node n4" r="7" fill="#7fa5ff" stroke="#0b1430" stroke-width="2.5"/>
-<circle class="node n5" r="7" fill="#7fa5ff" stroke="#0b1430" stroke-width="2.5"/>
-<circle class="node n6" r="7" fill="#7fa5ff" stroke="#0b1430" stroke-width="2.5"/>
-<circle class="node n7" r="7" fill="#7fa5ff" stroke="#0b1430" stroke-width="2.5"/>
-<circle class="ball" r="5" fill="#f0834f" stroke="#0b1430" stroke-width="1.5"/>
+<circle class="node n0" r="7" fill="#dcb878" stroke="#0f0e0d" stroke-width="2.5"/>
+<circle class="node n1" r="7" fill="#dcb878" stroke="#0f0e0d" stroke-width="2.5"/>
+<circle class="node n2" r="7" fill="#dcb878" stroke="#0f0e0d" stroke-width="2.5"/>
+<circle class="node n3" r="7" fill="#dcb878" stroke="#0f0e0d" stroke-width="2.5"/>
+<circle class="node n4" r="7" fill="#dcb878" stroke="#0f0e0d" stroke-width="2.5"/>
+<circle class="node n5" r="7" fill="#dcb878" stroke="#0f0e0d" stroke-width="2.5"/>
+<circle class="node n6" r="7" fill="#dcb878" stroke="#0f0e0d" stroke-width="2.5"/>
+<circle class="node n7" r="7" fill="#dcb878" stroke="#0f0e0d" stroke-width="2.5"/>
+<circle class="ball" r="5" fill="#5f9be0" stroke="#0f0e0d" stroke-width="1.5"/>
 <g class="law" text-anchor="middle">
-<text x="530" y="38" font-size="17" font-weight="600" fill="#eef2ff">Art. 6:74</text>
-<text x="645" y="38" font-size="17" font-weight="600" fill="#eef2ff">Art. 6:163</text>
-<text x="762" y="38" font-size="17" font-weight="600" fill="#eef2ff">Art. 6:162</text>
-<text x="651" y="152" font-size="15" fill="#a5b3dc">damage</text>
-<text x="651" y="202" font-size="15" fill="#a5b3dc">attribution</text>
+<text x="530" y="38" font-size="17" font-weight="600" fill="#fafaf9">Art. 6:74</text>
+<text x="645" y="38" font-size="17" font-weight="600" fill="#fafaf9">Art. 6:163</text>
+<text x="762" y="38" font-size="17" font-weight="600" fill="#fafaf9">Art. 6:162</text>
+<text x="651" y="152" font-size="15" fill="#aaa69e">damage</text>
+<text x="651" y="202" font-size="15" fill="#aaa69e">attribution</text>
 </g>
-<text x="0" y="108" font-size="50" font-weight="600" letter-spacing="-1" fill="#eef2ff">Ahmed Assam</text>
-<text x="2" y="142" font-size="25" fill="#7fa5ff">Robin</text>
-<text class="role r0" x="2" y="178" font-size="19" fill="#a5b3dc">Knowledge graphs for Dutch statutory law</text>
-<text class="role r1" x="2" y="178" font-size="19" fill="#a5b3dc">Legal search tested on real court judgments</text>
-<text class="role r2" x="2" y="178" font-size="19" fill="#a5b3dc">Football analytics on event and tracking data</text>
-<text class="role r3" x="2" y="178" font-size="19" fill="#a5b3dc">Computer vision from match video to pitch map</text>
+<text x="0" y="108" font-size="50" style="font-family:Georgia,'Times New Roman',serif" fill="#fafaf9">Ahmed Assam</text>
+<text x="2" y="142" font-size="25" fill="#dcb878">Robin</text>
+<text class="role r0" x="2" y="178" font-size="19" fill="#aaa69e">Knowledge graphs for Dutch statutory law</text>
+<text class="role r1" x="2" y="178" font-size="19" fill="#aaa69e">Legal search tested on real court judgments</text>
+<text class="role r2" x="2" y="178" font-size="19" fill="#aaa69e">Football analytics on tracking data</text>
+<text class="role r3" x="2" y="178" font-size="19" fill="#aaa69e">Computer vision from match video to pitch map</text>
 </svg>

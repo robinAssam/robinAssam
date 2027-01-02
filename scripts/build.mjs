@@ -1,6 +1,6 @@
 // Generates the animated SVGs in assets/, as framed cards in one colour theme.
 // They look the same on GitHub's light and dark pages.
-// Edit the text and numbers below, then run: node scripts/build.mjs
+// Edit the text below, then run: node scripts/build.mjs
 import { writeFileSync, mkdirSync } from 'node:fs';
 
 const NAME = 'Ahmed Assam';
@@ -9,41 +9,39 @@ const ALIAS = 'Robin';
 const LINES = [
   'Knowledge graphs for Dutch statutory law',
   'Legal search tested on real court judgments',
-  'Football analytics on event and tracking data',
+  'Football analytics on tracking data',
   'Computer vision from match video to pitch map',
 ];
 
-// Every bar is a published result: value / total, straight from the repo READMEs.
-const RESULTS = [
+// How each project works, in four steps. Each step: icon, title, explanation.
+const FLOWS = [
   {
     title: 'Article Relationship Model',
-    note: 'Work in progress: articles split into labelled atoms',
-    bars: [{ label: 'Articles annotated', value: 30, total: 87, text: '30 / 87' }],
-  },
-  {
-    title: 'Football Alternative Scenarios',
-    note: 'Work in progress: automatic tracking on the first clip, before corrections',
-    bars: [
-      { label: 'Players within 4 m', value: 99.2, total: 100, text: '99%' },
-      { label: 'Ball detected', value: 93, total: 100, text: '93%' },
+    steps: [
+      ['text', 'Law text', 'Official Civil Code'],
+      ['atoms', 'Atoms', 'One legal meaning each'],
+      ['graph', 'Graph', 'Shared labels, references'],
+      ['ranked', 'Ranked articles', 'With the reason for each'],
     ],
   },
   {
-    title: 'Match Event Search',
-    note: 'Questions answered correctly, out of 31',
-    bars: [
-      { label: 'LLM parser', value: 30, total: 31, text: '30 / 31' },
-      { label: 'Rule-based baseline', value: 19, total: 31, text: '19 / 31', muted: true },
+    title: 'Football Alternative Scenarios',
+    steps: [
+      ['video', 'Match video', 'One wide camera'],
+      ['track', 'Tracking', 'Players and ball'],
+      ['pitch', '2D pitch', 'Positions in metres'],
+      ['passes', 'Compared passes', 'Safety and worth'],
     ],
   },
 ];
 
-// "Navy and blue", the theme that all three project apps share.
+// "Ink and gold", the default theme of the Article Relationship Model's app.
 const THEME = {
-  bg: '#0b1430', line: '#30427f', track: '#1f2e63', ink: '#eef2ff', sub: '#a5b3dc',
-  accent: '#7fa5ff', muted: '#6b7bab', ball: '#f0834f',
+  bg: '#0f0e0d', panel: '#1a1816', line: '#3b3731', ink: '#fafaf9', sub: '#aaa69e',
+  accent: '#dcb878', ball: '#5f9be0',
 };
 const FONT = `font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif`;
+const SERIF = `font-family:Georgia,'Times New Roman',serif`;
 const W = 840, PAD = 30; // drawing width, and the space between it and the card's edge
 const size = H => `viewBox="${-PAD} ${-PAD} ${W + 2 * PAD} ${H + 2 * PAD}" width="${W + 2 * PAD}" height="${H + 2 * PAD}"`;
 const card = (t, H) => `<rect x="${1 - PAD}" y="${1 - PAD}" width="${W + 2 * PAD - 2}" height="${H + 2 * PAD - 2}" rx="12" fill="${t.bg}" stroke="${t.line}" stroke-width="1.5"/>`;
@@ -117,44 +115,56 @@ ${Object.entries(ARTICLES).map(([i, l]) => `<text x="${LAW[i][0]}" y="${LAW[i][1
 <text x="651" y="152" font-size="15" fill="${t.sub}">damage</text>
 <text x="651" y="202" font-size="15" fill="${t.sub}">attribution</text>
 </g>
-<text x="0" y="108" font-size="50" font-weight="600" letter-spacing="-1" fill="${t.ink}">${NAME}</text>
+<text x="0" y="108" font-size="50" style="${SERIF}" fill="${t.ink}">${NAME}</text>
 <text x="2" y="142" font-size="25" fill="${t.accent}">${ALIAS}</text>
 ${LINES.map((l, i) => `<text class="role r${i}" x="2" y="178" font-size="19" fill="${t.sub}">${l}</text>`).join('\n')}
 </svg>\n`;
 }
 
-function results(t) {
-  const X = 200, BW = 530;
-  let y = 24, i = 0, out = '';
-  RESULTS.forEach((g, gi) => {
-    if (gi) { out += `<path d="M0 ${y - 4}H${W}" stroke="${t.line}"/>\n`; y += 30; }
-    out += `<text x="0" y="${y}" font-size="19" font-weight="600" fill="${t.ink}">${g.title}</text>\n`;
-    out += `<text x="0" y="${y + 24}" font-size="16" fill="${t.sub}">${g.note}</text>\n`;
-    y += 56;
-    for (const b of g.bars) {
-      const w = (BW * b.value / b.total).toFixed(1), c = b.muted ? t.muted : t.accent;
-      out += `<text x="0" y="${y + 5}" font-size="16" fill="${t.ink}">${b.label}</text>
-<rect x="${X}" y="${y - 6}" width="${BW}" height="12" rx="3" fill="${t.track}"/>
-<rect class="bar" style="animation-delay:${(0.2 + i++ * 0.15).toFixed(2)}s" x="${X}" y="${y - 6}" width="${w}" height="12" rx="3" fill="${c}"/>
-<text x="${W}" y="${y + 6}" font-size="17" font-weight="600" text-anchor="end" fill="${t.ink}">${b.text}</text>\n`;
-      y += 32;
-    }
-    y += 6;
+// Each icon is drawn in a 44 by 32 box. f: filled, d: dotted, b: in the second colour.
+const ICONS = {
+  text: '<path d="M6 2h32v28H6zM12 10h20M12 16h20M12 22h12"/>',
+  atoms: '<rect x="2" y="2" width="40" height="7" rx="3.5"/><rect x="2" y="12.5" width="26" height="7" rx="3.5"/><rect x="2" y="23" width="33" height="7" rx="3.5"/>',
+  graph: '<path class="d" d="M8 25L22 6L37 22M8 25L37 22"/><circle class="f" cx="22" cy="6" r="5"/><circle class="f" cx="8" cy="25" r="4"/><circle class="f" cx="37" cy="22" r="4"/>',
+  ranked: '<path stroke-width="6" d="M2 5H42"/><path stroke-width="6" stroke-opacity=".55" d="M2 16H24"/><path stroke-width="6" stroke-opacity=".3" d="M2 27H15"/>',
+  video: '<rect x="2" y="3" width="40" height="26" rx="3"/><path class="f" d="M18 10l10 6l-10 6z"/>',
+  track: '<path d="M2 9V2h7M35 2h7v7M42 23v7h-7M9 30H2v-7"/><circle class="f" cx="22" cy="10" r="3.5"/><path d="M15 24c0-10 14-10 14 0"/>',
+  pitch: '<path d="M2 2h40v28H2zM22 2v28M2 9h7v14H2M42 9h-7v14h7"/><circle cx="22" cy="16" r="5"/>',
+  passes: '<path class="d" d="M8 25L38 27"/><path d="M8 25L32 7"/><circle class="f" cx="8" cy="25" r="4"/><circle class="f" cx="34" cy="6" r="4"/><circle class="b" cx="39" cy="27" r="3"/>',
+};
+
+function flows(t) {
+  const BW = 186, GAP = (W - 4 * BW) / 3, BH = 118, ROW = 176, LOOP = 8;
+  const H = ROW * FLOWS.length - 20;
+  const rows = FLOWS.map((f, r) => {
+    const y = r * ROW;
+    const boxes = f.steps.map(([icon, title, note], i) => {
+      const x = i * (BW + GAP);
+      const arrow = i ? `<path class="arrow" d="M${x - GAP + 5} ${y + 34 + BH / 2}h${GAP - 11}m-5 -5l5 5l-5 5"/>\n` : '';
+      return `${arrow}<rect class="box" style="animation-delay:${i * LOOP / 4}s" x="${x}" y="${y + 34}" width="${BW}" height="${BH}" rx="9"/>
+<g class="icon" transform="translate(${x + 16} ${y + 50})">${ICONS[icon]}</g>
+<text x="${x + 16}" y="${y + 110}" font-size="18" font-weight="600" fill="${t.ink}">${title}</text>
+<text x="${x + 16}" y="${y + 133}" font-size="14" fill="${t.sub}">${note}</text>`;
+    });
+    return `<text x="0" y="${y + 17}" font-size="20" style="${SERIF}" fill="${t.ink}">${f.title}</text>\n${boxes.join('\n')}`;
   });
-  const H = y - 12;
-  const label = RESULTS.map(g => `${g.title}, ${g.note}: ${g.bars.map(b => `${b.label} ${b.text}`).join(', ')}`).join('. ');
-  return `<svg xmlns="http://www.w3.org/2000/svg" ${size(H)} role="img" aria-label="${label}">
+  const label = FLOWS.map(f => `${f.title}: ${f.steps.map(([, a, b]) => `${a} (${b})`).join(', then ')}`).join('. ');
+  return `<svg xmlns="http://www.w3.org/2000/svg" ${size(H)} role="img" aria-label="${label}.">
 <style>
 text{${FONT}}
-.bar{transform-box:fill-box;transform-origin:left}
-@media (prefers-reduced-motion:no-preference){.bar{animation:fill 1.4s cubic-bezier(.2,.7,.2,1) both}}
-@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.box{fill:${t.panel};stroke:${t.line};stroke-width:1.5}
+.icon{fill:none;stroke:${t.accent};stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f{fill:${t.accent}}.b{fill:${t.ball};stroke:${t.ball}}.d{stroke-dasharray:1 5}
+.arrow{fill:none;stroke:${t.sub};stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){.box{animation:step ${LOOP}s ease-in-out infinite}}
+@keyframes step{0%{stroke:${t.line}}6%,22%{stroke:${t.accent}}32%,100%{stroke:${t.line}}}
 </style>
 ${card(t, H)}
-${out}</svg>\n`;
+${rows.join('\n')}
+</svg>\n`;
 }
 
 const dir = new URL('../assets/', import.meta.url);
 mkdirSync(dir, { recursive: true });
 writeFileSync(new URL('header.svg', dir), header(THEME));
-writeFileSync(new URL('results.svg', dir), results(THEME));
+writeFileSync(new URL('how-they-work.svg', dir), flows(THEME));
