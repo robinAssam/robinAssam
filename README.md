@@ -10,7 +10,7 @@ I build systems that turn dense material, such as statutory law or match video, 
 
 Search Dutch medical liability law with an everyday question and see why each article was found. Articles are split into their smallest legal units and connected in a graph, with a test set of 395 questions drawn from real court judgments. Work in progress.
 
-[Method](https://github.com/robinAssam/article-relationship-model/blob/main/docs/methodology/README.md)
+[Live demo](https://statute-navigator.streamlit.app) (password protected) · [Method](https://github.com/robinAssam/article-relationship-model/blob/main/docs/methodology/README.md)
 
 <img src="assets/statute-navigator.gif" width="100%" alt="The app's start page, then the articles found for a hospital sued for a doctor's error, why the best one scored 0.92, and a network of linked articles">
 
